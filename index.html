@@ -24,21 +24,24 @@
               margin-bottom: 12px; font-size: 13px; }
   .controls input[type="text"], .controls input[type="number"] {
     background: #161b22; color: #e6edf3; border: 1px solid #30363d;
-    border-radius: 6px; padding: 6px 8px; }
+    border-radius: 6px; padding: 6px 8px; font-size: 16px; }
+  .controls select { font-size: 16px; }
   .controls label { display: flex; gap: 5px; align-items: center; color: #c9d1d9; }
   button { background: #21262d; color: #e6edf3; border: 1px solid #30363d;
-           border-radius: 6px; padding: 6px 10px; cursor: pointer; }
+           border-radius: 6px; padding: 8px 12px; cursor: pointer; }
   button:hover { background: #30363d; }
   .count { color: #8b949e; }
   .tablewrap { overflow: auto; max-height: 78vh; border: 1px solid #30363d;
                border-radius: 8px; }
   table { border-collapse: collapse; width: 100%; font-size: 12.5px;
           white-space: nowrap; }
-  th, td { padding: 6px 9px; border-bottom: 1px solid #21262d; text-align: right; }
+  th, td { padding: 8px 9px; border-bottom: 1px solid #21262d; text-align: right; }
   th { position: sticky; top: 0; background: #161b22; cursor: pointer;
        user-select: none; z-index: 1; }
   th:first-child, td:first-child, th:nth-child(2), td:nth-child(2) { text-align: left; }
   td.sym { font-weight: 700; }
+  td:first-child { position: sticky; left: 0; background: #0d1117; z-index: 1; }
+  th:first-child { z-index: 3; }
   td.name { color: #8b949e; max-width: 210px; overflow: hidden;
             text-overflow: ellipsis; }
   tr:hover td { background: #1c2330; }
@@ -261,7 +264,7 @@ function render() {
     }).join("") + "</tr>").join("");
   document.getElementById("count").textContent = rows.length + " of " + P.rows.length + " shown";
 }
-const PRI = { symbol: 1, company_name: 1, close: 1, change_1d_pct: 1, rsi_14: 1, trend_state: 1, z4_score: 1, dividend_yield_pct: 1 };
+const PRI = { symbol: 1, company_name: 1, close: 1, change_1d_pct: 1, z4_score: 1, value_score: 1, verdict: 1, action: 1 };
 document.getElementById("head").innerHTML = COLS.map(([k, label]) =>
   '<th data-k="' + k + '" data-pri="' + (PRI[k] || 2) + '">' + label + "</th>").join("");
 document.querySelectorAll("th").forEach(th => th.addEventListener("click", () => {
