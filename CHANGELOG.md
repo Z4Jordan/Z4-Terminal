@@ -1,3 +1,17 @@
+## v0.37 — Dec 14, 2026 — market cap on the dashboard
+
+- The main dashboard gains a Mkt cap column immediately right of
+  Close, sortable like every other column: latest close times the
+  diluted weighted-average shares from the company's latest SEC
+  filing (fundamentals_periods), shown as $T/$B. 491 of the 500
+  stocks carry it; the rest (foreign filers whose filings carry no
+  share count in our pull, TSM among them, plus names with no
+  fundamentals yet) show the standard blank rather than an outside
+  estimate. It is a size fact, not a signal: no score, call, or
+  action read uses it. Requested by Jordan during the Dec 14
+  basket review.
+
+
 ## v0.34.1 — Dec 11, 2026: the action read reaches the dashboard
 
 - The main dashboard gains an Action column immediately
