@@ -1,3 +1,10 @@
+## v0.37.1 — Dec 14, 2026 — the dashboard gets its name
+
+- The header now reads **Z4 Terminal**, Jordan's name for the
+  project (his nod to the Bloomberg Terminal), with the Z4 500
+  descriptor kept as the subtitle. Page title and og:title follow.
+
+
 ## v0.37 — Dec 14, 2026 — market cap on the dashboard
 
 - The main dashboard gains a Mkt cap column immediately right of
