@@ -61,3 +61,37 @@ published state follows two-night confirmation;
 trim levels join the forward test's record. Glossary
 gained "Trim level" (40 terms). QA now requires the
 card on all 500 action pages.
+
+## v0.36 — Dec 12, 2026 — the mobile fix package
+
+Dashboard on phones (<=760px) now shows the columns the
+product exists for: ticker, company, close, 1-day %,
+Z4 Score, Value, Call, Action. Call and Action were in
+the hidden tier until today, along with Value; RSI,
+trend, and dividend yield moved to desktop-only. The
+ticker column is sticky on horizontal scroll, search
+and filter inputs are 16px (no more iOS focus zoom),
+and buttons/headers got larger tap targets.
+
+Document pages gained their first responsive rules: a
+mobile block in the shared CSS (tighter frame, larger
+small-print), tighter slide/card padding on decks and
+Action pages, and the deck verdict word scales with
+clamp() instead of sitting at 56px on a 360px screen.
+
+Tables: the overview pages' analyst ratings table (7
+columns) sat outside a scroll wrapper on all 500 pages;
+it is wrapped now, as is the numbers table. Graphics QA
+gained a permanent rule: any table with 4+ columns in
+its first row must sit in a scroll wrapper, on every
+page type. (The audit that prompted this also flagged
+the decks' peer table; that one was already wrapped.
+The unwrapped wide table was the ratings table.)
+
+Chart labels: cone endpoint labels 13.5 -> 15 (with
+wider de-collision spacing), cone grid and axis labels
+11 -> 13, hero chart axis/legend 11/11.5 -> 12.5/13,
+football field axis/row labels 11/11.5 -> 12.5/13.
+A partial fix by design: SVG text still scales with the
+canvas, so phone labels land near 6px instead of 4px;
+a phone-native cone rendering remains a separate job.
