@@ -1,3 +1,147 @@
+## v0.40: Dec 17, 2026, Tier 1 watchdog and incident playbook
+
+- Patch, Dec 17, 2026 (Jordan-reported): MCD's market cap
+  showed $0.00B. Root cause was upstream of the dashboard:
+  McDonald's tags its diluted share counts in millions in XBRL
+  (708.3 for Q3 2026, filed unit "shares"), so the stored count
+  was 1e6 too small and close x shares collapsed. New
+  repair_share_count_scale in edgar_normalize, the share-count
+  sibling of repair_net_income_scale: net income and diluted EPS
+  are filed unscaled, so implied shares (NI / EPS) arbitrate; a
+  stored count off by almost exactly a power of 1000 is rescaled,
+  but only when EPS itself is credible as filed (|EPS| <= 1000:
+  HAL/TMO/ICE rows carry EPS facts scaled by 1e6, and there the
+  shares are the honest field) and the filer's own series
+  corroborates (rescaled count near its verified neighbors, an
+  era of at least three rows at the same factor, or a count
+  absurd on its face; the corroboration gate is what stops an
+  EPS scaled by exactly 1000, the BE 2024 shape, from crushing a
+  correct count). 248 stored rows across 60 symbols rescaled, all
+  in historical periods except the two live victims: MCD $0.00B
+  to $197.62B and TEM $0.01B to $10.58B. The same repair also
+  fixes, on the next calc run, the DPS and per-share series that
+  read these counts (dividends.py's inline millions patch is now
+  a backstop, not the only defense).
+- Same patch: the dashboard's latest-shares query had no
+  tiebreak when an FY row and a Q4 row share the fiscal-year-end
+  date and both carry counts (ACN was the only live case), so a
+  table rebuild could silently flip the pick. The query now
+  prefers the FY row on a tie, the full-year weighted count from
+  the latest filing: ACN $133.71B to $136.41B, a determinism
+  change, not a data change. Full-board payload diff for the
+  patch: exactly those three names; the other 497 caps are
+  byte-identical.
+
+- Tier 1 of the automation program Jordan approved on Dec 17,
+  2026: DETECT AND REPORT ONLY. Nothing repairs itself yet;
+  every repair in the playbook is marked "Tier 2, not yet
+  authorized," and becomes allowed only when Jordan authorizes
+  that tier for that entry.
+- docs/incident-playbook.md (new): one entry per real incident
+  class, PB-1 to PB-8, each with symptoms, the detecting
+  watchdog check, likely cause, the bounded repair that would
+  be allowed at Tier 2, and the escalation path. The entries
+  come from the project's actual history: the Pages visibility
+  incident and the paper day 0 QA block (both Dec 16, 2026),
+  the coverage gate, the paper audit gate, the board refresh,
+  the revenue-bug class of Dec 15, 2026, and the silent
+  missing-nightly case.
+- src/jobs/watchdog.py (new): a read-only morning checker. It
+  verifies the nightly ran and succeeded on the latest trading
+  day, the public site and paper page carry that date, the
+  paper book is launched and current, the Live Board payload
+  is from this morning, and git state (recorded, never a
+  failure). It also runs the fundamentals tripwire: each
+  name's latest-FY stored revenue against the sum of its own
+  four stored quarters, flagging gaps over 2%. First run
+  coverage: 486 of 494 symbols with an FY revenue row; 5
+  flagged (FERG, HON, LHX, NI, WAT on their latest fiscal
+  years), all now PB-7 questions for the lane, none
+  auto-fixed. The tripwire's blind spot is documented in the
+  playbook: an error the annual row and the stored quarters
+  share (the HAS FY2022/23 shape) is internally consistent
+  and invisible to it.
+- The watchdog appends its entry to
+  data/logs/watchdog-<date>.log and makes one local commit of
+  that log file only, so the operations record lives with the
+  project in the private repo. It never pushes, never edits
+  code or data, and never re-runs anything. Exit 0 is silent;
+  exit 1 reports each flag with its evidence line and playbook
+  ID. Cron terminal-watchdog runs it weekdays at about 07:15
+  PT, goal-owned, reporting to The Market Lane chat only on
+  flags.
+
+## v0.39: Dec 16, 2026, Paper Trade Results
+
+- A new public page, Paper Trade Results, gives the Terminal a
+  verifiable track record: a paper $100,000 book that
+  mechanically follows the published screen (Call Buy or Strong
+  Buy AND action read Accumulate), enters and exits only by
+  rules printed on the page, and shows its full ledger and
+  equity curve against SPY (headline) and QQQ (secondary).
+  Jordan's concept; the spec was frozen as Paper methodology
+  v1.0 on Dec 16, 2026, with all five decision points resolved
+  by him the same day.
+- The rules: executions at the next trading day's adjusted open
+  (the stored raw open times that day's adjustment factor,
+  adj_close / close, because the raw open is unadjusted and
+  mixing the two series fabricates gains and losses across
+  splits and dividends); sizing at the book's NAV divided by
+  max(20, that night's screen size), with no capacity cap and
+  cash-blocked names named on the page as waiting; exits on the
+  first of trim level reached, Call below Buy, or read turned
+  Trim; a 5-trading-day re-entry cooldown; a modeled cost of
+  0.1% per side; no annualized figures until the book is a
+  year old.
+- The book is derived, never accumulated: src/calc/paper_book.py
+  replays the published-state history from the snapshot tables
+  through the production published_series functions and
+  re-walks the entire book every night. The only stored fact
+  is the launch start date (paper_book_state, migration 023),
+  written once by the first production run and never moved.
+  An audit gate runs first: the replay's latest values must
+  equal verdict_published, action_published and
+  trim_published, or the step fails and the page keeps its
+  last good date. The step runs in the nightly after
+  trim_level and is fail-soft, like the publish step.
+- The book is forward-only from launch. Snapshot history
+  begins Dec 4, 2026 (verdicts) and Dec 11, 2026 (action reads
+  and trim levels), so no honest backfill exists and the page
+  does not pretend otherwise. Its version log opens by
+  recording that the book launched under model v0.38, froth
+  cap included. The dashboard header now links to the page,
+  graphics QA checks it, and the publish step ships it.
+- Patch, Dec 17, 2026 (display only, no methodology change):
+  the day 0 equity curve now renders as a chart from the
+  first night. A single point used to emit the curve section
+  with no SVG, which failed graphics QA on the Dec 16 launch
+  run and blocked that night's publish; the builder now draws
+  the honest day 0 picture, all three series as rings on the
+  one $100,000 starting point on a minimal axis, captioned in
+  plain words. Multi-point curves render exactly as before.
+
+
+## v0.38 — Dec 15, 2026 — the froth cap
+
+- The Z4 Score gains a froth cap: when a stock's latest close
+  sits more than 50% above its 200-day average, its Persistence
+  and Steadiness pillar scores are capped at 50 before the
+  weighted blend. The mechanism it answers: a smooth parabolic
+  run scores as "steady" (return per unit of volatility,
+  shallow drawdown, positive months all max out on the way up)
+  and a long one as "persistent", so extreme extension was
+  masquerading as quality in the two price pillars. Business
+  and Agreement are untouched; no weights, bands, or verdict
+  rules change. Measured before shipping on the Dec 15 board:
+  exactly one name is over the trigger (MRNA, +88.9% above its
+  200-day), moving Z4 37.7 to 21.9 and its raw call Sell to
+  Strong Sell; its published call stays Sell under the
+  two-night confirmation rule, and nothing else on the board
+  moves. First live run is the Dec 16 nightly. Approved by
+  Jordan Dec 15, 2026, after the point-in-time COIN/HOOD
+  top test exposed the pattern.
+
+
 ## v0.37.1 — Dec 14, 2026 — the dashboard gets its name
 
 - The header now reads **Z4 Terminal**, Jordan's name for the
