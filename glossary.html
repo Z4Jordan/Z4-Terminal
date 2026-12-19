@@ -5,7 +5,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230d1117'/%3E%3Ctext x='32' y='43' font-family='Arial' font-size='25' font-weight='bold' fill='%2358a6ff' text-anchor='middle'%3EZ4%3C/text%3E%3C/svg%3E">
 <meta property="og:title" content="Z4 500 Glossary - every term, in plain English">
 <meta property="og:description" content="Every term on the Z4 500 in plain English, including what each number does not mean.">
-<meta property="og:image" content="https://z4jordan.github.io/z4-500-dashboard/og.png">
+<meta property="og:image" content="https://z4jordan.github.io/Z4-Terminal/og.png">
 <style>
  body { font-family: -apple-system, "Segoe UI", Roboto, sans-serif; margin: 24px auto; max-width: 880px; padding: 0 16px; background: #0d1117; color: #e6edf3; line-height: 1.55; }
  a { color: #58a6ff; }
@@ -17,7 +17,45 @@
  .read b { color: #c9d1d9; font-weight: 600; }
  .card { background: #161b22; border: 1px solid #30363d; border-radius: 10px; padding: 6px 18px 14px; margin-bottom: 14px; }
  footer { color: #8b949e; font-size: 12.5px; margin-top: 26px; }
+
+ /* shared top bar (src/dashboard/nav.py) */
+ html { scrollbar-gutter: stable; }
+ body { overflow-x: clip; }
+ .topbar { position: sticky; top: 0; z-index: 80; display: flex;
+   align-items: center; flex-wrap: wrap; gap: 6px 22px;
+   margin: calc(-1 * var(--tb-top, 24px)) calc(50% - 50vw) 0;
+   padding: 9px calc(50vw - 50%);
+   background: rgba(10, 13, 18, 0.94);
+   backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+   border-bottom: 1px solid #21262d; }
+ .brand { display: inline-flex; align-items: center; gap: 9px;
+   margin-right: auto; color: #e6edf3; text-decoration: none;
+   font-size: 15.5px; font-weight: 700; letter-spacing: 0.2px;
+   white-space: nowrap; }
+ .brandmark { display: inline-flex; align-items: center;
+   justify-content: center; width: 27px; height: 27px;
+   border-radius: 7px; background: #161b22;
+   border: 1px solid #30363d; color: #58a6ff;
+   font-size: 12.5px; font-weight: 800; }
+ .navlinks { display: flex; flex-wrap: wrap; gap: 2px; }
+ .navlinks a { color: #8b949e; text-decoration: none;
+   font-size: 13.5px; font-weight: 550; padding: 6px 11px;
+   border-radius: 6px; white-space: nowrap; }
+ .navlinks a:hover { color: #e6edf3; background: #161b22; }
+ .navlinks a.on { color: #58a6ff; font-weight: 650;
+   background: rgba(88, 166, 255, 0.13); }
+ .subbar { display: flex; flex-wrap: wrap; gap: 4px 28px;
+   justify-content: space-between; color: #8b949e;
+   font-size: 13px; margin: 12px 0 14px; }
+ .subbar a { color: #58a6ff; }
+ @media (max-width: 760px) {
+   .topbar { gap: 4px 12px; padding-top: 7px; padding-bottom: 7px; }
+   .brand { font-size: 14.5px; }
+   .navlinks a { padding: 5px 8px; font-size: 13px; }
+ }
+
 </style></head><body>
+<header class="topbar"><a class="brand" href="index.html"><span class="brandmark">Z4</span>Z4 Terminal</a><nav class="navlinks"><a href="index.html">Dashboard</a><a href="answers.html">Answers</a><a href="paper-trade-results.html">Paper Trade Results</a><a href="glossary.html" class="on">Glossary</a></nav></header>
 <h1>Z4 500 Glossary</h1>
 <div class="sub">Every term on the <a href="index.html">dashboard</a>, the <a href="answers.html">Answers page</a> and the stock pages, defined plainly, including what each number does <i>not</i> mean. Definitions do not change with the data, so this page only changes when the vocabulary does.</div>
 <div class="card"><h2>The Z4 Score</h2>

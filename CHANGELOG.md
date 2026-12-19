@@ -1,5 +1,85 @@
 ## v0.40: Dec 17, 2026, Tier 1 watchdog and incident playbook
 
+- Patch, Dec 17, 2026 (audit findings M11, M9, L17): three
+  nightly-path robustness fixes; failure behavior only, no
+  published number, score, call or page content changes.
+  M11: the watchdog's paper-page check matched "Page current
+  as of" plus a literal space, but the page renders a newline
+  before the date, so check B would have false-flagged PB-2
+  every morning; the match now tolerates whitespace. M9: the
+  yfinance targets refresh looked up every symbol's close in a
+  dict built only from symbols with a row on the latest
+  indicator date, so one halted stock (the price gate allows
+  up to 2% missing) raised a KeyError and aborted the whole
+  nightly before any build or publish; symbols with no close
+  are now skipped, counted, and logged, and the refresh
+  completes for the rest (verified synthetically: the old code
+  raises KeyError on a close-less symbol, the new code
+  completes with the skip counted; no live refresh was run).
+  L17: the news step was documented as fail-soft but ran
+  unwrapped in the nightly, so a step-level exception aborted
+  the run before publish; it is now wrapped like the paper
+  step, logging the failure plainly and continuing to the
+  builders and publish, with no change on the success path
+  (verified synthetically: the old chain propagates a news
+  exception and runs nothing after it, the new chain logs
+  NEWS STEP FAILED, runs all remaining steps including
+  publish, and returns 0).
+- Patch, Dec 17, 2026 (audit finding H3): graphics QA could
+  hold the whole site's publish hostage to the paper page. The
+  paper step is fail-soft by design, but QA hard-required the
+  "Worst peak-to-trough fall" line, which renders only when
+  data/paper_book.json carries a max_drawdown key; the JSON on
+  disk predated the drawdown commit, so QA on the local files
+  failed and, in the nightly, would have blocked all 2,000
+  pages over a paper-page degradation. QA now asks only for
+  what the JSON being rendered actually carries: the drawdown
+  needle applies only when the JSON has the key (and is still
+  enforced exactly when it does), and the methodology needle
+  reads its version from the JSON instead of hard-coding v1.0,
+  so a future methodology bump cannot recreate the same
+  outage. The live JSON was regenerated with the current
+  production derivation (audit gate OK; the deep diff against
+  the prior file is exactly one added key, max_drawdown, with
+  NAV, positions, curve and every other value unchanged, and
+  paper_book_state untouched), and both directions were proven
+  against the real harness: the old keyless JSON now passes QA
+  with the line gracefully omitted, and stripping the line
+  while the key is present still fails QA on that needle.
+- Patch, Dec 17, 2026: the Paper Trade Results page gains its
+  first risk stat, max drawdown, the early risk measure Jordan
+  approved the same day (the Sharpe ratio stays parked for the
+  book's first year, with a 3-month T-bill series to be added
+  then). The derivation now computes, for each of the three
+  equity lines (paper book, SPY, QQQ), the largest peak-to-
+  trough percentage fall in its daily values over the full
+  record to date, with the peak and trough dates, and the page
+  shows the three together in the Signal stats section with the
+  recipe beside them. Display and stats only: no rule of Paper
+  methodology v1.0 changes, and the figures derive from the
+  same curve the page already plots. Graphics QA now requires
+  the drawdown line on a derived paper page.
+- Patch, Dec 17, 2026: the site's root-level pages (dashboard,
+  Answers, Glossary, Paper Trade Results) trade their loose
+  document-style header stacks for one shared top bar, built by
+  the new src/dashboard/nav.py so the nightly regenerates it
+  forever. The bar is slim and sticky, bleeds to the full
+  viewport width while its content stays aligned to each page's
+  column, and carries the Z4 Terminal brand (mark plus wordmark,
+  linking home) on the left and the four site links on the
+  right, the current page lit with an accent pill. Nothing the
+  old headers said is lost: the dashboard's snapshot and
+  universe line moves to a slim sub-bar directly under the bar,
+  with Jordan's "Do the Buy calls pay?" hook kept beside it as
+  the Paper Trade Results pointer, and the paper page keeps its
+  methodology version, start date and as-of stamp in its header
+  area. Same dark palette and fonts, no new assets, no
+  JavaScript; on a phone the links wrap inside the bar and it
+  never overflows. The 2,000 per-stock pages keep their existing
+  headers in this pass, and the private sandbox page is
+  untouched. Full graphics QA passes with the page count
+  unchanged, and no QA check needed editing: no check pinned the
+  old header text, and every paper-page needle still lands.
 - Patch, Dec 17, 2026 (Jordan-reported): MCD's market cap
   showed $0.00B. Root cause was upstream of the dashboard:
   McDonald's tags its diluted share counts in millions in XBRL
