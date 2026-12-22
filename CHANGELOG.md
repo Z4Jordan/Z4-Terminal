@@ -1,5 +1,22 @@
 ## v0.40: Dec 17, 2026, Tier 1 watchdog and incident playbook
 
+- Patch, Dec 19, 2026: two pick-quality stats join the Paper
+  Trade Results page (display only; Paper methodology v1.0
+  unchanged). "Return on the money actually invested" is the
+  time-weighted return of the invested sleeve alone (cash
+  treated as outside the account, buys and sells counted at
+  their execution prices), shown beside SPY and the period's
+  average cash weight, so the picks can be judged apart from
+  the deployment level the divisor rule creates. "Per
+  position" reports the dollar-weighted average return,
+  median and win share across every position taken so far,
+  open at the current mark and closed at their exit. On the
+  Dec 18, 2026 data: invested return +3.24% vs SPY +3.53%
+  (headline book +2.60%), average cash weight 19.5%, 16
+  positions averaging +3.24% dollar-weighted, median +2.70%,
+  15 of 16 ahead. Nine new tests cover the math (58 total,
+  all passing); the regenerated book JSON differs from the
+  prior one only in the added stats keys.
 - Patch, Dec 17, 2026 (audit findings M11, M9, L17): three
   nightly-path robustness fixes; failure behavior only, no
   published number, score, call or page content changes.
