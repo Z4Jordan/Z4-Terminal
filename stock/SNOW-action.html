@@ -29,21 +29,50 @@
  .kv b { text-align: right; }
  .band { color: #8b949e; font-size: 13px; }
  p { line-height: 1.55; }
+ .pm-track { position: relative; height: 8px; background: #21262d; border-radius: 4px; margin: 40px 70px 0; }
+ .pm-seg { position: absolute; top: 0; height: 8px; }
+ .pm-seg.green { background: #3fb950; }
+ .pm-seg.red { background: #f85149; }
+ .pm-mark { position: absolute; top: -5px; width: 2px; height: 18px; background: #e6edf3; }
+ .pm-mark.buy { background: #3fb950; }
+ .pm-mark.trim { background: #f85149; }
+ .pm-lab { position: absolute; top: -30px; transform: translateX(-50%); text-align: center; width: 120px; }
+ .pm-lab b { font-size: 17px; display: block; line-height: 1.15; }
+ .pm-lab.buy b { color: #3fb950; }
+ .pm-lab.trim b { color: #f85149; }
+ .pm-lab.split-l { transform: translateX(-100%); text-align: right; padding-right: 5px; }
+ .pm-lab.split-r { transform: translateX(0); text-align: left; padding-left: 5px; }
+ .pm-cap { position: absolute; top: 15px; transform: translateX(-50%); text-align: center; width: 120px; color: #8b949e; font-size: 11.5px; white-space: nowrap; }
+ .pm-cap.buy { color: #3fb950; }
+ .pm-cap.trim { color: #f85149; }
+ .pm-cap.split-l { transform: translateX(-100%); text-align: right; padding-right: 5px; }
+ .pm-cap.split-r { transform: translateX(0); text-align: left; padding-left: 5px; }
+ .pm-words { font-size: 14px; margin: 44px 0 0; }
+ .pm-flag { border-radius: 8px; padding: 11px 14px; margin: 2px 0 6px; font-size: 14.5px; line-height: 1.5; }
+ .pm-flag .pm-flag-head { display: block; font-size: 16.5px; font-weight: 700; margin-bottom: 2px; }
+ .pm-flag.red { background: rgba(248, 81, 73, .12); border: 1px solid #f85149; }
+ .pm-flag.red .pm-flag-head { color: #f85149; }
+ .pm-flag.green { background: rgba(63, 185, 80, .12); border: 1px solid #3fb950; }
+ .pm-flag.green .pm-flag-head { color: #3fb950; }
 </style></head><body>
 <div class="sub"><a href="../index.html">Full dashboard</a> · <a href="../answers.html">Answers page</a> · <a href="../glossary.html">Glossary</a></div>
 <h1>SNOW <span style="color:#8b949e;font-size:17px">Snowflake Inc.</span></h1>
-<div class="sub">Information Technology · Close $297 on Dec 21, 2026</div>
+<div class="sub">Information Technology · Close $295 on Dec 22, 2026</div>
 <div class="sub"><a href="SNOW.html">Overview</a> · <a href="SNOW-fundamentals.html">Fundamentals</a> · <a href='SNOW-pitch.html'>Pitch deck</a> · <b>Action</b></div>
 
 <div class="card"><h2>The call</h2><div class='bignum' style='color:#d29922'>Hold</div><div class='band'>Z4 Score 53 of 100 · in place since Dec 04, 2026. The full reasoning lives in the pitch deck.</div><p>The call is the thesis layer: a long-horizon judgment for a new buyer at today's price. This page is the price layer: what the numbers say about where price could sit, and what should actually move a holder.</p></div>
 
 <div class="card"><h2>The action read</h2><div class='bignum' style='color:#3fb950'>Accumulate</div><div class='band'>The price layer's read, in place since Dec 11, 2026. It knows price, targets, and estimates; it does not know your cost or your weight.</div><p>Our target leaves +42% of room, price sits at or below the street's bear case, and the street's map still pays at least 2:1 for being right. (target gap +42% · price at or below the bear target · map -0.6% since Dec 15)</p></div>
 
-<div class="card"><h2>The simple target</h2><div class='bignum'>$421</div><div class='band'>The simple target, one year out: +42% from today's $297. Band and recipe below.</div><div class='band'>Band: $336 to $522, the same multiple on the low and high estimates. The band's width is analyst disagreement, printed, not hidden.</div><p>Next-year consensus EPS of $3.15 (estimates as of Dec 22, 2026, 49 analysts) multiplied by this stock's own multiple of 133.5x, which is today's price divided by this year's EPS of $2.22. One multiple, no segment modeling. This is a forecast and is labeled as one: it says what earnings delivery alone is worth if the market keeps paying what it pays today for this business. It does not say the multiple is right, and the multiple prints beside the target precisely so an extreme one warns through the recipe itself.</p></div>
+<div class="card"><h2>The simple target</h2><div class='bignum'>$417</div><div class='band'>The simple target, one year out: +42% from today's $295. Band and recipe below.</div><div class='band'>Band: $334 to $518, the same multiple on the low and high estimates. The band's width is analyst disagreement, printed, not hidden.</div><p>Next-year consensus EPS of $3.15 (estimates as of Dec 22, 2026, 49 analysts) multiplied by this stock's own multiple of 132.4x, which is today's price divided by this year's EPS of $2.22. One multiple, no segment modeling. This is a forecast and is labeled as one: it says what earnings delivery alone is worth if the market keeps paying what it pays today for this business. It does not say the multiple is right, and the multiple prints beside the target precisely so an extreme one warns through the recipe itself.</p></div>
 
-<div class="card"><h2>The trim level</h2><div class='bignum'>$421</div><div class='band'>The trim level, in place since Dec 11, 2026: the level where this page's own machinery says a holder starts trimming into strength. It is not a forecast and it is not fair value; it is the higher of our two lenses, fenced by the street's map.</div><p>The simple leg sets the level at $421 (+42% from today's price); it is the higher of the two eligible legs, the other being the Z4 Anchor. Legs: the simple target is $421 (inside the fence); the Z4 Anchor does not exist for this name.</p></div>
+<div class="card"><h2>The price map</h2><div class='pm-track'><div class='pm-seg green' style='left:8.4%;width:15.6%'></div><div class='pm-seg red' style='left:24.0%;width:65.0%'></div><div class='pm-mark buy' style='left:8.4%'></div><div class='pm-mark trim' style='left:89.0%'></div><div class='pm-mark now' style='left:24.0%'></div><div class='pm-lab buy' style='left:8.4%'><b>$265</b></div><div class='pm-cap buy' style='left:8.4%'>buy level</div><div class='pm-lab trim' style='left:89.0%'><b>$417</b></div><div class='pm-cap trim' style='left:89.0%'>trim level</div><div class='pm-cap now' style='left:24.0%'>today</div></div><p class='pm-words'>The buy level of $265 is <b>$29 below</b> today's price &middot; the trim level of $417 is <b>$123 above</b> it</p></div>
 
-<div class="card"><h2>Where price sits in the street's map</h2><div class='kv'><span>Bear case (street low)</span><b>$300 (+1%)</b></div><div class='kv'><span>Base case (street median)</span><b>$438 (+47%)</b></div><div class='kv'><span>Bull case (street high)</span><b>$540 (+82%)</b></div><p>Today's price sits -1% of the way from the street's bear case to its bull case. These are the street's numbers, not ours; the cone on the pitch deck's scenarios slide draws the same map.</p></div>
+<div class="card"><h2>The buy level</h2><div class='bignum'>$265</div><div class='band'>The buy level, in place since Dec 21, 2026: the level where this page's own machinery says a holder starts adding.</div><p>The pullback leg sets the level at $265; it is the lower of the two legs, the other being the target leg. Legs: the target leg is $334 (the simple target of $417 divided by 1.25); the pullback leg is $265 (10% below today's $295). The buy level is the simple target divided by 1.25, but never closer than 10% below today's price; whichever leg is lower sets the level. It is not a forecast and it is not fair value; it answers where a holder starts adding, the mirror of the trim level.</p></div>
+
+<div class="card"><h2>The trim level</h2><div class='bignum'>$417</div><div class='band'>The trim level, in place since Dec 11, 2026: the level where this page's own machinery says a holder starts trimming into strength. It is not a forecast and it is not fair value; it is the higher of our two lenses, fenced by the street's map.</div><p>The simple leg sets the level at $417; it is the higher of the two eligible legs, the other being the Z4 Anchor. Legs: the simple target is $417 (inside the fence); the Z4 Anchor does not exist for this name.</p></div>
+
+<div class="card"><h2>Where price sits in the street's map</h2><div class='kv'><span>Bear case (street low)</span><b>$300 (+2%)</b></div><div class='kv'><span>Base case (street median)</span><b>$438 (+49%)</b></div><div class='kv'><span>Bull case (street high)</span><b>$540 (+83%)</b></div><p>Today's price sits -2% of the way from the street's bear case to its bull case. These are the street's numbers, not ours; the cone on the pitch deck's scenarios slide draws the same map.</p></div>
 
 <div class="card"><h3 style="margin:16px 0 2px">Z4 Anchor: none</h3><p class="mut">An anchor is a multiple of earnings, and this company's filed earnings are negative (-2.96 a share over the last year). There is no honest multiple of a loss. It has never filed a profitable year. Its filed losses run $1.3B in FY2026; $1.3B in FY2025; $0.8B in FY2024. Any price for this stock is a bet on a future that has not been filed yet. The missing anchor is not a gap in the data. It is the red flag.</p></div>
 
@@ -51,9 +80,10 @@
 <p>The target is a conditional, not a promise: if earnings arrive as expected and the market keeps paying today's multiple for this business, price lands near the target. Either leg can fail, and the change line above says which leg has been moving.</p>
 <p>The call answers a new buyer's question. An existing holder's question is different, and no page can see the two things it depends on: your cost and your weight. What a page CAN flag are the two honest reasons to act: a thesis break (filed facts falsifying the case, tracked on the pitch deck) and the map being redrawn (the target's driver line: rising on estimates is health, rising on the multiple alone is weather).</p>
 <p>The trim level is the holder's sell-side companion to the target: the higher of the simple target and the Z4 Anchor, counting only legs that land inside the street's target range extended 20% on each side. It answers "where do I start trimming," not "what is it worth," and on Sell and Strong Sell names it is not shown at all: the call governs.</p>
+<p>The buy level is the simple target divided by 1.25, but never closer than 10% below today's price; whichever leg is lower sets the level. It is not a forecast and it is not fair value; it answers where a holder starts adding, the mirror of the trim level. On Sell and Strong Sell names it is not shown at all, for the same reason: the call governs.</p>
 <p>Prices refresh nightly. Estimates refresh weekly, so the target moves at most weekly, and only when the street's numbers or the price actually move.</p></div>
 
 <footer>For information and education only. Not investment advice.<br>
 Every call this model makes is a long-horizon judgment, 12 months or more; it has no short-term signal, by design.<br>
-Last updated Dec 21, 2026 at 7:13 PM PT</footer>
+Last updated Dec 22, 2026 at 6:58 PM PT</footer>
 </body></html>

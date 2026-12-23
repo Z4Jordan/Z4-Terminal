@@ -1,3 +1,61 @@
+## v0.41: Dec 22, 2026, the buy level
+
+- Rollout to the other per-stock pages (Dec 22, 2026): the
+  price map now also sits on the stock overview page, in a
+  "The levels" card between the Z4 Score and What it does,
+  and on the pitch deck's recommendation slide, with both
+  short recipes under it. Same published levels, same map,
+  same crossed-level banners as the Action page, all from one
+  shared module (src/dashboard/price_map.py). 294 stock pages
+  and 294 decks carry it on the Dec 21, 2026 closes; names
+  with neither level get no card and no block. Graphics QA
+  requires the map on every stock page and deck whose
+  published data carries a buy level. No level, score, call
+  or Action page content changed.
+
+- Same-day adjustments (Dec 22, 2026, Jordan's review): the
+  level drivers on both the buy and trim cards are dollars
+  only now, no percentage parenthetical. A crossed level is
+  bannered on the price map, in the level's own color:
+  "Above the trim level" when the close has run past the
+  trim level, "Below the buy level" when it has fallen to or
+  under the buy level, each with the distance in dollars.
+  First board: 18 names bannered above their trim level
+  (ALL, XOM, CVX among them), none below a buy level.
+  Watchdog check G now flags only a raw level at or above
+  its own night's close (a recipe impossibility) and counts
+  crossings as information, since the pages banner them.
+
+- New card on every Action page: the buy level, the price at
+  which the page's own machinery says a holder starts adding,
+  the mirror of the trim level. The recipe: the simple target
+  divided by 1.25, but never closer than 10% below today's
+  price; whichever leg is lower sets the level. Hold / Buy /
+  Strong Buy names with a simple target publish a level; Sell
+  and Strong Sell names publish none (the call governs). The
+  driver names the leg that set it and prints both.
+- New price map on the same page: one line with the buy level,
+  today's price and the trim level, green on the buy side and
+  red on the trim side, with the distances in dollars. Dollar
+  amounts only above the line, the words below it, no label on
+  the price tick itself; labels split sideways when markers
+  crowd. It draws whichever markers exist, and no line when
+  neither does.
+- src/calc/buy_level.py and migration 024 (buy_snapshots,
+  buy_published): frozen nightly after trim_level, published
+  state on two-night confirmation, like the trim level.
+- First board (Dec 21, 2026 closes): level 291, governed 199,
+  nolevel 5, nocall 5. The 10% cap sets 120 of the 291.
+  AAPL $307 (target leg), ANET $208 and NVDA $127 (pullback
+  leg).
+- Graphics QA requires the card's number, the recipe and the
+  map on every page whose published data carries a buy level.
+  Watchdog check G and playbook entry PB-9 watch the logic of
+  both levels, detect and report only. Glossary gained "Buy
+  level" (41 terms).
+- No score, call, action read, trim level or paper-book rule
+  changed.
+
 ## v0.40: Dec 17, 2026, Tier 1 watchdog and incident playbook
 
 - Patch, Dec 19, 2026: two pick-quality stats join the Paper
